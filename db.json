@@ -1,3 +1,76 @@
 {
-    "produtos": []
+  "produtos": [
+    {
+      "id": 1,
+      "nome": "Teclado Mecânico RGB",
+      "descricao": "Teclado mecânico ABNT2 com switches blue e iluminação RGB personalizável.",
+      "preco": 249.9,
+      "imagem": "https://placehold.co/400x300?text=Teclado",
+      "estoque": 10,
+      "categoria": "Teclados"
+    },
+    {
+      "id": 2,
+      "nome": "Mouse Gamer 7200 DPI",
+      "descricao": "Mouse com sensor óptico de 7200 DPI, 6 botões programáveis e cabo trançado.",
+      "preco": 129.9,
+      "imagem": "https://placehold.co/400x300?text=Mouse",
+      "estoque": 15,
+      "categoria": "Mouses"
+    },
+    {
+      "id": 3,
+      "nome": "Headset Surround 7.1",
+      "descricao": "Headset com som surround virtual 7.1, microfone removível e almofadas de espuma.",
+      "preco": 299.9,
+      "imagem": "https://placehold.co/400x300?text=Headset",
+      "estoque": 0,
+      "categoria": "Áudio"
+    },
+    {
+      "id": 4,
+      "nome": "Monitor 24\" Full HD",
+      "descricao": "Monitor IPS de 24 polegadas, 75 Hz, com bordas finas e entrada HDMI.",
+      "preco": 799.9,
+      "imagem": "https://placehold.co/400x300?text=Monitor",
+      "estoque": 2,
+      "categoria": "Monitores"
+    },
+    {
+      "id": 5,
+      "nome": "Webcam Full HD",
+      "descricao": "Webcam 1080p com microfone embutido e foco automático, ideal para chamadas.",
+      "preco": 189.9,
+      "imagem": "https://placehold.co/400x300?text=Webcam",
+      "estoque": 8,
+      "categoria": "Acessórios"
+    },
+    {
+      "id": 6,
+      "nome": "Mousepad Extra Grande",
+      "descricao": "Mousepad 90x40 cm com base emborrachada e bordas costuradas.",
+      "preco": 59.9,
+      "imagem": "https://placehold.co/400x300?text=Mousepad",
+      "estoque": 25,
+      "categoria": "Acessórios"
+    },
+    {
+      "id": 7,
+      "nome": "Caixa de Som Bluetooth",
+      "descricao": "Caixa de som portátil com Bluetooth 5.0 e bateria de até 10 horas.",
+      "preco": 149.9,
+      "imagem": "https://placehold.co/400x300?text=Caixa+de+Som",
+      "estoque": 1,
+      "categoria": "Áudio"
+    },
+    {
+      "id": 8,
+      "nome": "Teclado Sem Fio Compacto",
+      "descricao": "Teclado compacto sem fio com conexão USB, silencioso e com bateria de longa duração.",
+      "preco": 159.9,
+      "imagem": "https://placehold.co/400x300?text=Teclado+Sem+Fio",
+      "estoque": 6,
+      "categoria": "Teclados"
+    }
+  ]
 }
