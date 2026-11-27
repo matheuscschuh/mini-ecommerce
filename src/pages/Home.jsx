@@ -1,4 +1,5 @@
 // imports: o useFetch e o listarProdutos
+import ProdutoCard from "../components/ProdutoCard.jsx";
 import useFetch from "../hooks/useFetch.js";
 import { listarProdutos } from "../services/api.js";
 
@@ -37,7 +38,10 @@ export default function Home() {
       <h1>Produtos</h1>
       <ul>
         {data.map((produto) => (
-          <li key={produto.id}>{produto.nome}</li>
+          <ProdutoCard 
+            key={produto.id}
+            produto={produto}
+          />
         ))}
       </ul>
     </section>
