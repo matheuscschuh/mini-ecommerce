@@ -8,11 +8,12 @@ import Carrinho from './pages/Carrinho.jsx';
 import NotFound from './pages/NotFound.jsx';
 import ProdutoCadastro from './pages/ProdutoCadastro.jsx';
 import ProdutoDetalhes from './pages/ProdutoDetalhes.jsx';
+import CarrinhoProvider from './context/CarrinhoContext.jsx';
 
 
 function App() {
   return (
-  
+  <CarrinhoProvider>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout />}>
@@ -24,7 +25,7 @@ function App() {
         </Route>
       </Routes>
     </BrowserRouter>
-  
+  </CarrinhoProvider>
 );
 }
 
