@@ -30,7 +30,6 @@ export default function ProdutoDetalhes() {
         <Link to="/">Home</Link>
       </div>
     )
-    
   }
 
   if(error) {
