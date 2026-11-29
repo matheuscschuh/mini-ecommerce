@@ -1,31 +1,28 @@
-// imports: useParams e Link (react-router-dom), useCallback (react),
-//          useFetch, buscarProdutoPorId, formatarMoeda
+
 import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { useCallback } from "react";
 import useFetch from "../hooks/useFetch";
 import { buscarProdutoPorId } from "../services/api";
 import { formatarMoeda } from "../utils/formatarMoeda";
+import { useCarrinho } from "../context/CarrinhoContext";
 
 export default function ProdutoDetalhes() {
-  // 1. pegar o id com useParams
   const { id } = useParams();
-  // 2. criar a função de busca com useCallback, dependendo do id
- 
-  const buscar = useCallback(() => buscarProdutoPorId(id), [id]);
+  const { carrinho, adicionarAoCarrinho } = useCarrinho();
   
+  const buscar = useCallback(() => buscarProdutoPorId(id), [id]);
 
-  // 3. chamar o useFetch com essa função
-  //    (dica: renomear data para produto deixa o resto mais legível)
   const { data, loading, error, recarregar } = useFetch(buscar);
 
-  // 4. se estiver carregando → "Carregando..."
+  const itemNoCarrinho = carrinho.find((item) => item.produto.id === data.id);
+  const quantidadeNoCarrinho = itemNoCarrinho ? itemNoCarrinho.quantidade : 0;
+  const estoqueMaximoAtingido = quantidadeNoCarrinho >= data.estoque;
+
   if (loading) {
     return <p>Carregando...</p>
   }
 
-  // 5. se o erro for 'NOT FOUND' →
-  //    "Produto não encontrado" + Link para a Home
   if(error === 'NOT FOUND') {
     return (
       <div>
@@ -36,8 +33,6 @@ export default function ProdutoDetalhes() {
     
   }
 
-  // 6. se for outro erro →
-  //    mensagem + botão "Tentar novamente" (igual à Home)
   if(error) {
     return (
       <div>
@@ -47,8 +42,6 @@ export default function ProdutoDetalhes() {
     )
   }
 
-  // 7. se chegou aqui, tem produto:
-  //    imagem, nome, descrição, preço formatado e estoque
   return (
     <article>
       <img
@@ -64,6 +57,13 @@ export default function ProdutoDetalhes() {
       <p>{data.descricao}</p>
       <p>{formatarMoeda(data.preco)}</p>
       <p>Estoque: {data.estoque}</p>
+      <button
+        disabled={estoqueMaximoAtingido}
+        onClick={() => adicionarAoCarrinho(data)}
+      >
+        Adicionar ao carrinho
+      </button>
+      {estoqueMaximoAtingido && <p role="alert">Estoque máximo atingido</p>}
     </article>
   )
 }
