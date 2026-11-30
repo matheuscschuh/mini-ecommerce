@@ -1,7 +1,7 @@
 import { formatarMoeda } from "../utils/formatarMoeda";
 import { Link } from "react-router-dom";
 
-export default function ProdutoCard({ produto }) {
+export default function ProdutoCard({ produto, excluirProduto }) {
   return (
     <article>
       <img
@@ -17,7 +17,7 @@ export default function ProdutoCard({ produto }) {
       <p>{formatarMoeda(produto.preco)}</p>
       {produto.estoque === 0 && <span>Esgotado</span>}
       <Link to={`/produto/${produto.id}`}>Ver detalhes</Link>
-      <button>Excluir</button>
+      <button onClick={() => excluirProduto(produto)}>Excluir</button>
     </article>
   );
 }

@@ -1,10 +1,22 @@
 
 import ProdutoCard from "../components/ProdutoCard.jsx";
+import { useCarrinho } from "../context/CarrinhoContext.jsx";
 import useFetch from "../hooks/useFetch.js";
-import { listarProdutos } from "../services/api.js";
+import { deletarProduto, listarProdutos } from "../services/api.js";
 
 export default function Home() {
   const { data, loading, error, recarregar } = useFetch(listarProdutos);
+  const { removerDoCarrinho } = useCarrinho();
+
+  async function handleExcluir(produto) {
+    if (!window.confirm(`Excluir "${produto.nome}"?`)) return;
+    
+    await deletarProduto(produto.id)
+
+    removerDoCarrinho(produto.id)
+
+    recarregar()
+  }
 
   if (loading) {
     return <p>Carregando...</p>
@@ -31,6 +43,7 @@ export default function Home() {
           <ProdutoCard 
             key={produto.id}
             produto={produto}
+            excluirProduto={handleExcluir}
           />
         ))}
       </ul>
