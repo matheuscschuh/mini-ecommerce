@@ -5,6 +5,8 @@ export default function ItemCarrinho({ item }) {
   const { aumentarQuantidade, diminuirQuantidade, removerDoCarrinho } =
     useCarrinho();
 
+  const estoqueMaximo = item.quantidade >= item.produto.estoque
+
   return (
     <div className="flex flex-col gap-4 rounded-lg bg-white p-4 shadow-sm sm:flex-row sm:items-center">
       <div className="h-20 w-20 shrink-0 overflow-hidden rounded-md bg-neutral-50">
@@ -23,6 +25,11 @@ export default function ItemCarrinho({ item }) {
           {formatarMoeda(item.produto.preco)}
         </p>
         <p className="text-xs text-neutral-500">Máx: {item.produto.estoque}</p>
+        {estoqueMaximo && (
+          <p role="alert" className="text-sm font-medium text-red-700">
+            Estoque máximo atingido
+          </p>
+        )}
       </div>
 
       <div className="flex items-center gap-4">
