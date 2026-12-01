@@ -19,26 +19,31 @@ export default function Home() {
   }
 
   if (loading) {
-    return <p>Carregando...</p>
+    return <p className="py-16 text-center text-neutral-600">Carregando...</p>
   }
 
   if (error) {
     return (
-      <div>
-        <p role="alert">Erro: {error}</p> 
-        <button onClick={recarregar}>Tentar novamente</button>
+      <div className="mx-auto max-w-md rounded-lg bg-white p-8 text-center shadow-sm">
+        <p role="alert" className="mb-4 font-medium text-red-700">Erro: {error}</p> 
+        <button
+          onClick={recarregar}
+          className="rounded-md bg-black px-5 py-2 font-semibold text-amarelo hover:bg-neutral-800"
+        >
+          Tentar novamente
+        </button>
       </div>
     )
   }
 
   if (data.length === 0) {
-    return <p>Nenhum produto cadastrado</p>
+    return <p className="py-16 text-center text-neutral-600">Nenhum produto cadastrado</p>
   }
 
   return (
     <section>
-      <h1>Produtos</h1>
-      <ul>
+      <h1 className="mb-6 text-2xl font-bold">Produtos</h1>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {data.map((produto) => (
           <ProdutoCard 
             key={produto.id}
@@ -46,7 +51,7 @@ export default function Home() {
             excluirProduto={handleExcluir}
           />
         ))}
-      </ul>
+      </div>
     </section>
   );
 }

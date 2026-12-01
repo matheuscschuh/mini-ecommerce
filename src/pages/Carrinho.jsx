@@ -14,25 +14,26 @@ export default function Carrinho() {
     <section>
       <Link
         to="/"
+        className="text-sm font-medium text-neutral-700 underline-offset-4 hover:underline"
       >
-        Continuar comprando
+        ← Continuar comprando
       </Link>
 
-      <h2>Seu Carrinho</h2>
+      <h1 className="mb-6 mt-2 text-2xl font-bold">Seu Carrinho</h1>
 
       {carrinho.length === 0 ? (
-        <div>
-          <p>
+        <div className="rounded-lg bg-white p-10 text-center shadow-sm">
+          <p className="text-lg font-semibold">
             Seu carrinho está vazio
           </p>
-          <p>
+          <p className="mt-1 text-neutral-600">
             Adicione produtos para começar
           </p>
         </div>
       ) : (
-        <div>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
           {/* Lista de itens */}
-          <div>
+          <div className="flex flex-1 flex-col gap-3">
             {carrinho.map((item) => (
               <ItemCarrinho 
                 key={item.produto.id}
@@ -42,7 +43,7 @@ export default function Carrinho() {
           </div>
 
           {/* Resumo do pedido */}
-          <div>
+          <div className="lg:w-80 lg:shrink-0">
             <ResumoPedido 
               carrinho={carrinho}
               total={total}

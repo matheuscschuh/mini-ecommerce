@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+/* Cores da loja (viram classes como bg-amarelo, text-amarelo...) */
+@theme {
+  --color-amarelo: #ffe600;
+  --color-amarelo-escuro: #f2d200;
+}
+
+@layer base {
+  body {
+    @apply bg-neutral-100 text-neutral-900 antialiased;
+  }
+
+  /* Foco visível para quem navega pelo teclado (Tab) */
+  :focus-visible {
+    outline: 3px solid #111;
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}

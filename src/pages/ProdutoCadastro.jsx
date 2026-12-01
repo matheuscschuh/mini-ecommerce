@@ -76,62 +76,104 @@ export default function ProdutoCadastro() {
     return novosErros;
   }
 
+  // Classes do campo: borda vermelha quando tem erro
+  function estiloCampo(temErro) {
+    return `w-full rounded-md border px-3 py-2 ${
+      temErro ? "border-red-600 bg-red-50" : "border-neutral-300 bg-white"
+    }`;
+  }
+
   return (
-    <div>
-      <h1>Novo Produto</h1>
-      <form noValidate onSubmit={handleSubmit}>
-        <label htmlFor="nome">Nome</label>
-        <input
-          ref={nomeRef}
-          type="text"
-          id="nome"
-          name="nome"
-          value={form.nome}
-          onChange={handleChange}
-        />
-        {erros.nome && <p role="alert">{erros.nome}</p>}
-        <label htmlFor="descricao">Descrição</label>
-        <textarea
-          ref={descricaoRef}
-          id="descricao"
-          name="descricao"
-          value={form.descricao}
-          onChange={handleChange}
-        />
-        {erros.descricao && <p role="alert">{erros.descricao}</p>}
-        <label htmlFor="preco">Preço</label>
-        <input
-          ref={precoRef}
-          type="number"
-          step="0.01"
-          id="preco"
-          name="preco"
-          value={form.preco}
-          onChange={handleChange}
-        />
-        {erros.preco && <p role="alert">{erros.preco}</p>}
-        <label htmlFor="imagem">URL da Imagem</label>
-        <input
-          ref={imagemRef}
-          type="url"
-          id="imagem"
-          name="imagem"
-          value={form.imagem}
-          onChange={handleChange}
-        />
-        {erros.imagem && <p role="alert">{erros.imagem}</p>}
-        <label htmlFor="estoque">Estoque</label>
-        <input
-          ref={estoqueRef}
-          type="number"
-          id="estoque"
-          name="estoque"
-          value={form.estoque}
-          onChange={handleChange}
-        />
-        {erros.estoque && <p role="alert">{erros.estoque}</p>}
-        {erros.envio && <p role="alert">{erros.envio}</p>}
-        <button type="submit" disabled={enviando}>
+    <div className="mx-auto max-w-xl rounded-lg bg-white p-6 shadow-sm">
+      <h1 className="mb-6 text-2xl font-bold">Novo Produto</h1>
+      <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="nome" className="text-sm font-medium">Nome</label>
+          <input
+            ref={nomeRef}
+            type="text"
+            id="nome"
+            name="nome"
+            value={form.nome}
+            onChange={handleChange}
+            aria-invalid={Boolean(erros.nome)}
+            className={estiloCampo(erros.nome)}
+          />
+          {erros.nome && <p role="alert" className="text-sm text-red-700">{erros.nome}</p>}
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label htmlFor="descricao" className="text-sm font-medium">Descrição</label>
+          <textarea
+            ref={descricaoRef}
+            id="descricao"
+            name="descricao"
+            rows={3}
+            value={form.descricao}
+            onChange={handleChange}
+            aria-invalid={Boolean(erros.descricao)}
+            className={estiloCampo(erros.descricao)}
+          />
+          {erros.descricao && <p role="alert" className="text-sm text-red-700">{erros.descricao}</p>}
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label htmlFor="preco" className="text-sm font-medium">Preço</label>
+          <input
+            ref={precoRef}
+            type="number"
+            step="0.01"
+            id="preco"
+            name="preco"
+            value={form.preco}
+            onChange={handleChange}
+            aria-invalid={Boolean(erros.preco)}
+            className={estiloCampo(erros.preco)}
+          />
+          {erros.preco && <p role="alert" className="text-sm text-red-700">{erros.preco}</p>}
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label htmlFor="imagem" className="text-sm font-medium">URL da Imagem</label>
+          <input
+            ref={imagemRef}
+            type="url"
+            id="imagem"
+            name="imagem"
+            placeholder="https://..."
+            value={form.imagem}
+            onChange={handleChange}
+            aria-invalid={Boolean(erros.imagem)}
+            className={estiloCampo(erros.imagem)}
+          />
+          {erros.imagem && <p role="alert" className="text-sm text-red-700">{erros.imagem}</p>}
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label htmlFor="estoque" className="text-sm font-medium">Estoque</label>
+          <input
+            ref={estoqueRef}
+            type="number"
+            id="estoque"
+            name="estoque"
+            value={form.estoque}
+            onChange={handleChange}
+            aria-invalid={Boolean(erros.estoque)}
+            className={estiloCampo(erros.estoque)}
+          />
+          {erros.estoque && <p role="alert" className="text-sm text-red-700">{erros.estoque}</p>}
+        </div>
+
+        {erros.envio && (
+          <p role="alert" className="rounded-md bg-red-50 p-3 text-sm font-medium text-red-700">
+            {erros.envio}
+          </p>
+        )}
+        <button
+          type="submit"
+          disabled={enviando}
+          className="rounded-md bg-amarelo py-3 font-semibold text-black hover:bg-amarelo-escuro disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-500"
+        >
           {enviando ? "Enviando..." : "Cadastrar"}
         </button>
       </form>
