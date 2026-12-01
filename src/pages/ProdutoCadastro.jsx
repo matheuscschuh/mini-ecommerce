@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import { criarProduto } from "../services/api";
 
 export default function ProdutoCadastro() {
   const [form, setForm] = useState({
@@ -10,18 +12,19 @@ export default function ProdutoCadastro() {
     estoque: "",
   });
   const [erros, setErros] = useState({});
+  const [enviando, setEnviando] = useState(false);  
   const nomeRef = useRef(null);
   const descricaoRef = useRef(null);
   const precoRef = useRef(null);
   const imagemRef = useRef(null);
   const estoqueRef = useRef(null);
-
+  const navigate = useNavigate();
   function handleChange(e) {
     const { name, value } = e.target;
     setForm({ ...form, [name]: value });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const novosErros = validar(); 
     setErros(novosErros); 
@@ -34,7 +37,17 @@ export default function ProdutoCadastro() {
       return; 
     }
 
-    console.log("válido!", form); 
+    setEnviando(true);
+    try {
+      await criarProduto({...form, preco: Number(form.preco), estoque: Number(form.estoque)})
+      navigate("/")
+    } 
+    catch{
+       setErros({ envio: "Não foi possível cadastrar. Tente novamente." });
+    }
+    finally {
+      setEnviando(false);
+    }
   }
 
   function validar() {
@@ -117,7 +130,10 @@ export default function ProdutoCadastro() {
           onChange={handleChange}
         />
         {erros.estoque && <p role="alert">{erros.estoque}</p>}
-        <button type="submit">Cadastrar</button>
+        {erros.envio && <p role="alert">{erros.envio}</p>}
+        <button type="submit" disabled={enviando}>
+          {enviando ? "Enviando..." : "Cadastrar"}
+        </button>
       </form>
     </div>
   );
